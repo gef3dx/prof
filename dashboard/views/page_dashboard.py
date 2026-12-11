@@ -1,13 +1,13 @@
-from django.contrib.auth.mixins import LoginRequiredMixin
 from django.http import HttpResponseRedirect
 from django.urls import reverse_lazy
 from django.views.generic import CreateView, DeleteView, ListView, UpdateView
 
+from core.permissions import AdminRequiredMixin
 from dashboard.forms import PageForm
 from pages.models import Page, PageFile
 
 
-class PageListView(LoginRequiredMixin, ListView):
+class PageListView(AdminRequiredMixin, ListView):
     model = Page
     template_name = "dashboard/page/page_listview.html"
     context_object_name = "pages"
@@ -17,7 +17,7 @@ class PageListView(LoginRequiredMixin, ListView):
         return Page.objects.order_by("id")
 
 
-class PageCreateView(LoginRequiredMixin, CreateView):
+class PageCreateView(AdminRequiredMixin, CreateView):
     model = Page
     template_name = "dashboard/page/page_createview.html"
     form_class = PageForm
@@ -34,7 +34,7 @@ class PageCreateView(LoginRequiredMixin, CreateView):
             PageFile.objects.create(page=self.object, file=f)
 
 
-class PageUpdateView(LoginRequiredMixin, UpdateView):
+class PageUpdateView(AdminRequiredMixin, UpdateView):
     model = Page
     template_name = "dashboard/page/page_createview.html"
     form_class = PageForm
@@ -52,7 +52,7 @@ class PageUpdateView(LoginRequiredMixin, UpdateView):
             PageFile.objects.create(page=self.object, file=f)
 
 
-class PageDeleteView(LoginRequiredMixin, DeleteView):
+class PageDeleteView(AdminRequiredMixin, DeleteView):
     model = Page
     template_name = "dashboard/page/page_confirm_delete.html"
     success_url = reverse_lazy("dashboard:page_listview")

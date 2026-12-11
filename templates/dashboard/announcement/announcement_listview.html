@@ -50,12 +50,14 @@
                     </button>
                 </form>
                 {% endif %}
+                {% if request.user.is_admin or announcement.author_id == request.user.id %}
                 <a href="{% url 'dashboard:announcement_updateview' announcement.id %}" class="text-slate-500 hover:text-slate-700 transition p-1" title="Редактировать">
                     <i class="fas fa-pen"></i>
                 </a>
                 <a href="{% url 'dashboard:announcement_deleteview' announcement.id %}" class="text-red-500 hover:text-red-700 transition p-1" title="Удалить">
                     <i class="fas fa-trash-alt"></i>
                 </a>
+                {% endif %}
             </div>
         </div>
         {% empty %}

@@ -10,6 +10,7 @@ from django.utils import timezone
 from django.views.generic import CreateView, DeleteView, DetailView, ListView, UpdateView
 
 from dashboard.forms import AnnouncementForm, EventForm
+from core.permissions import OwnerQuerysetMixin
 from events.models import Announcement, AnnouncementRead, Event
 
 RU_MONTHS = [
@@ -87,20 +88,26 @@ class EventCreateView(LoginRequiredMixin, CreateView):
     form_class = EventForm
     success_url = reverse_lazy("dashboard:event_listview")
 
+    def form_valid(self, form):
+        form.instance.author = self.request.user
+        return super().form_valid(form)
 
-class EventUpdateView(LoginRequiredMixin, UpdateView):
+
+class EventUpdateView(LoginRequiredMixin, OwnerQuerysetMixin, UpdateView):
     model = Event
     template_name = "dashboard/event/event_createview.html"
     form_class = EventForm
     success_url = reverse_lazy("dashboard:event_listview")
     pk_url_kwarg = "pk"
+    owner_field = "author"
 
 
-class EventDeleteView(LoginRequiredMixin, DeleteView):
+class EventDeleteView(LoginRequiredMixin, OwnerQuerysetMixin, DeleteView):
     model = Event
     template_name = "dashboard/event/event_confirm_delete.html"
     success_url = reverse_lazy("dashboard:event_listview")
     pk_url_kwarg = "pk"
+    owner_field = "author"
 
 
 class AnnouncementListView(LoginRequiredMixin, ListView):
@@ -144,19 +151,21 @@ class AnnouncementCreateView(LoginRequiredMixin, CreateView):
         return super().form_valid(form)
 
 
-class AnnouncementUpdateView(LoginRequiredMixin, UpdateView):
+class AnnouncementUpdateView(LoginRequiredMixin, OwnerQuerysetMixin, UpdateView):
     model = Announcement
     template_name = "dashboard/announcement/announcement_createview.html"
     form_class = AnnouncementForm
     success_url = reverse_lazy("dashboard:announcement_listview")
     pk_url_kwarg = "pk"
+    owner_field = "author"
 
 
-class AnnouncementDeleteView(LoginRequiredMixin, DeleteView):
+class AnnouncementDeleteView(LoginRequiredMixin, OwnerQuerysetMixin, DeleteView):
     model = Announcement
     template_name = "dashboard/announcement/announcement_confirm_delete.html"
     success_url = reverse_lazy("dashboard:announcement_listview")
     pk_url_kwarg = "pk"
+    owner_field = "author"
 
 
 @login_required

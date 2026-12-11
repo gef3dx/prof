@@ -1,12 +1,12 @@
-from django.contrib.auth.mixins import LoginRequiredMixin
 from django.urls import reverse_lazy
 from django.views.generic import CreateView, DeleteView, ListView, UpdateView
 
+from core.permissions import AdminRequiredMixin
 from slider.models import Slider
 from dashboard.forms import SliderForm
 
 
-class SliderListView(LoginRequiredMixin, ListView):
+class SliderListView(AdminRequiredMixin, ListView):
     model = Slider
     template_name = "dashboard/slider/slider_listview.html"
     context_object_name = "slides"
@@ -16,14 +16,14 @@ class SliderListView(LoginRequiredMixin, ListView):
         return Slider.objects.order_by("id")
 
 
-class SliderCreateView(LoginRequiredMixin, CreateView):
+class SliderCreateView(AdminRequiredMixin, CreateView):
     model = Slider
     template_name = "dashboard/slider/slider_createview.html"
     form_class = SliderForm
     success_url = reverse_lazy("dashboard:slider_listview")
 
 
-class SliderUpdateView(LoginRequiredMixin, UpdateView):
+class SliderUpdateView(AdminRequiredMixin, UpdateView):
     model = Slider
     template_name = "dashboard/slider/slider_createview.html"
     form_class = SliderForm
@@ -31,7 +31,7 @@ class SliderUpdateView(LoginRequiredMixin, UpdateView):
     pk_url_kwarg = "pk"
 
 
-class SliderDeleteView(LoginRequiredMixin, DeleteView):
+class SliderDeleteView(AdminRequiredMixin, DeleteView):
     model = Slider
     template_name = "dashboard/slider/slider_confirm_delete.html"
     success_url = reverse_lazy("dashboard:slider_listview")

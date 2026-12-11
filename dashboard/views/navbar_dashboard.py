@@ -1,12 +1,12 @@
-from django.contrib.auth.mixins import LoginRequiredMixin
 from django.urls import reverse_lazy
 from django.views.generic import CreateView, DeleteView, ListView, UpdateView
 
+from core.permissions import AdminRequiredMixin
 from dashboard.forms import NavItemForm
 from navbar.models import NavItem
 
 
-class NavItemListView(LoginRequiredMixin, ListView):
+class NavItemListView(AdminRequiredMixin, ListView):
     model = NavItem
     template_name = "dashboard/navbar/navbar_listview.html"
     context_object_name = "nav_items"
@@ -45,14 +45,14 @@ class NavItemListView(LoginRequiredMixin, ListView):
         return context
 
 
-class NavItemCreateView(LoginRequiredMixin, CreateView):
+class NavItemCreateView(AdminRequiredMixin, CreateView):
     model = NavItem
     template_name = "dashboard/navbar/navbar_createview.html"
     form_class = NavItemForm
     success_url = reverse_lazy("dashboard:navbar_listview")
 
 
-class NavItemUpdateView(LoginRequiredMixin, UpdateView):
+class NavItemUpdateView(AdminRequiredMixin, UpdateView):
     model = NavItem
     template_name = "dashboard/navbar/navbar_createview.html"
     form_class = NavItemForm
@@ -60,7 +60,7 @@ class NavItemUpdateView(LoginRequiredMixin, UpdateView):
     pk_url_kwarg = "pk"
 
 
-class NavItemDeleteView(LoginRequiredMixin, DeleteView):
+class NavItemDeleteView(AdminRequiredMixin, DeleteView):
     model = NavItem
     template_name = "dashboard/navbar/navbar_confirm_delete.html"
     success_url = reverse_lazy("dashboard:navbar_listview")

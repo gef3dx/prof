@@ -49,6 +49,10 @@ class CustomUser(AbstractUser):
     def __str__(self):
         return self.prof_name
 
+    @property
+    def is_admin(self):
+        return self.is_superuser or self.role == "admin"
+
     class Meta:
         verbose_name = "Пользователь"
         verbose_name_plural = "Пользователи"

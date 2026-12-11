@@ -3,18 +3,17 @@ from django.http import HttpResponseRedirect
 from django.urls import reverse_lazy
 from django.views.generic import CreateView, DeleteView, ListView, UpdateView
 
+from core.permissions import OwnerQuerysetMixin
 from dashboard.forms import NewsForm
 from news.models import News, NewsGallery
 
 
-class NewsListView(LoginRequiredMixin, ListView):
+class NewsListView(LoginRequiredMixin, OwnerQuerysetMixin, ListView):
     model = News
     template_name = "dashboard/news/news_listview.html"
     context_object_name = "newses"
     paginate_by = 15
-
-    def get_queryset(self):
-        return News.objects.filter(category=self.request.user)
+    owner_field = "category"
 
 
 class NewsCreateView(LoginRequiredMixin, CreateView):
@@ -36,12 +35,13 @@ class NewsCreateView(LoginRequiredMixin, CreateView):
             NewsGallery.objects.create(news=self.object, image=img)
 
 
-class NewsUpdateView(LoginRequiredMixin, UpdateView):
+class NewsUpdateView(LoginRequiredMixin, OwnerQuerysetMixin, UpdateView):
     model = News
     template_name = "dashboard/news/news_createview.html"
     form_class = NewsForm
     success_url = reverse_lazy("dashboard:news_listview")
     pk_url_kwarg = "pk"
+    owner_field = "category"
 
     def form_valid(self, form):
         self.object = form.save()
@@ -54,8 +54,9 @@ class NewsUpdateView(LoginRequiredMixin, UpdateView):
             NewsGallery.objects.create(news=self.object, image=img)
 
 
-class NewsDeleteView(LoginRequiredMixin, DeleteView):
+class NewsDeleteView(LoginRequiredMixin, OwnerQuerysetMixin, DeleteView):
     model = News
     template_name = "dashboard/news/news_confirm_delete.html"
     success_url = reverse_lazy("dashboard:news_listview")
     pk_url_kwarg = "pk"
+    owner_field = "category"

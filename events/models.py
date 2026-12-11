@@ -10,6 +10,13 @@ class Event(models.Model):
     location = models.CharField(verbose_name="Место проведения", max_length=250, blank=True)
     start_at = models.DateTimeField(verbose_name="Начало")
     end_at = models.DateTimeField(verbose_name="Окончание", blank=True, null=True)
+    author = models.ForeignKey(
+        settings.AUTH_USER_MODEL,
+        verbose_name="Автор",
+        on_delete=models.SET_NULL,
+        null=True,
+        blank=True,
+    )
     created_at = models.DateTimeField(verbose_name="Создано", auto_now_add=True)
 
     def __str__(self):
