@@ -1,0 +1,42 @@
+{% extends 'base.html' %}
+
+{% block title %}
+        Новости
+{% endblock %}
+
+{% block meta_description %}Актуальные новости {{ site_settings.site_name }}. События профсоюзной жизни, защита прав работников, социальное партнёрство.{% endblock %}
+
+{% block og_tags %}
+<meta property="og:title" content="Новости — {{ site_settings.site_name }}">
+<meta property="og:description" content="Актуальные новости {{ site_settings.site_name }}. События профсоюзной жизни, защита прав работников.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="{{ site_settings.site_name }}">
+<meta property="og:url" content="{{ request.build_absolute_uri }}">
+{% endblock %}
+
+{% block content %}
+<!-- Main Content -->
+{% include 'components/news_block.html' %}
+<!-- Statistics Section -->
+{% include 'components/statistic_block.html' %}
+
+
+<!-- Member Services Section -->
+<section class="py-10 md:py-16 bg-white">
+    <div class="container mx-auto px-4 max-w-7xl">
+        <h2 class="text-2xl md:text-3xl font-bold text-left text-[#353898] mb-8 md:mb-12 section-title">Членам профсоюзов</h2>
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-5 md:gap-6">
+            <div class="service-card p-5 md:p-6 shadow-sm"><div class="icon-container"><i class="fas fa-project-diagram text-white text-lg"></i></div><h3 class="text-lg md:text-xl font-bold text-[#353898] mb-2">Проекты ФНПР</h3><p class="text-gray-600 text-sm mb-3">Узнайте больше о культурных и общественных проектах Федерации</p><a href="#" class="text-[#353898] font-bold text-sm hover:underline">Подробнее →</a></div>
+            <div class="service-card p-5 md:p-6 shadow-sm"><div class="icon-container"><i class="fas fa-book text-white text-lg"></i></div><h3 class="text-lg md:text-xl font-bold text-[#353898] mb-2">Каталог профсоюзов</h3><p class="text-gray-600 text-sm mb-3">Найдите информацию о своём отраслевом профсоюзе</p><a href="#" class="text-[#353898] font-bold text-sm hover:underline">Подробнее →</a></div>
+            <div class="service-card p-5 md:p-6 shadow-sm"><div class="icon-container"><i class="fas fa-gavel text-white text-lg"></i></div><h3 class="text-lg md:text-xl font-bold text-[#353898] mb-2">Юридическая консультация</h3><p class="text-gray-600 text-sm mb-3">Бесплатная юридическая консультация экспертов</p><a href="#" class="text-[#353898] font-bold text-sm hover:underline">Подробнее →</a></div>
+            <div class="service-card p-5 md:p-6 shadow-sm"><div class="icon-container"><i class="fas fa-exclamation-triangle text-white text-lg"></i></div><h3 class="text-lg md:text-xl font-bold text-[#353898] mb-2">Сообщить о несчастном случае</h3><p class="text-gray-600 text-sm mb-3">Куда обращаться, если работник получил производственную травму?</p><a href="#" class="text-[#353898] font-bold text-sm hover:underline">Подробнее →</a></div>
+        </div>
+    </div>
+</section>
+<!-- Quotes Section -->
+{% include 'components/quotes_block.html' %}
+
+<!-- Advantages Section -->
+{% include 'components/advantages_block.html' %}
+
+{% endblock %}

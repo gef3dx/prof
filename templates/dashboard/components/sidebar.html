@@ -1,0 +1,107 @@
+{% with request.resolver_match.url_name as url_name %}
+<aside class="sidebar" id="sidebar">
+    <nav class="sidebar-nav">
+        <a href="{% url 'dashboard:index' %}">
+            <div class="sidebar-nav-item {% if url_name == 'index' %}active{% endif %}">
+                <i class="fas fa-tachometer-alt"></i>
+                <span class="sidebar-label">Главная</span>
+            </div>
+        </a>
+        <a href="{% url 'dashboard:news_listview' %}">
+            <div class="sidebar-nav-item {% if url_name|slice:':4' == 'news' %}active{% endif %}">
+                <i class="fas fa-newspaper"></i>
+                <span class="sidebar-label">Новости</span>
+            </div>
+        </a>
+        <a href="{% url 'dashboard:page_listview' %}">
+            <div class="sidebar-nav-item {% if url_name|slice:':4' == 'page' %}active{% endif %}">
+                <i class="fas fa-file-alt"></i>
+                <span class="sidebar-label">Страницы</span>
+            </div>
+        </a>
+        <a href="{% url 'dashboard:navbar_listview' %}">
+            <div class="sidebar-nav-item {% if url_name|slice:':6' == 'navbar' %}active{% endif %}">
+                <i class="fas fa-bars"></i>
+                <span class="sidebar-label">Меню</span>
+            </div>
+        </a>
+        <a href="{% url 'dashboard:slider_listview' %}">
+            <div class="sidebar-nav-item {% if url_name|slice:':6' == 'slider' %}active{% endif %}">
+                <i class="fas fa-images"></i>
+                <span class="sidebar-label">Слайдер</span>
+            </div>
+        </a>
+        <a href="{% url 'dashboard:join_listview' %}">
+            <div class="sidebar-nav-item {% if url_name|slice:':4' == 'join' %}active{% endif %}">
+                <i class="fas fa-user-plus"></i>
+                <span class="sidebar-label">Заявки</span>
+            </div>
+        </a>
+        <a href="{% url 'dashboard:appeal_listview' %}">
+            <div class="sidebar-nav-item {% if url_name|slice:':6' == 'appeal' %}active{% endif %}">
+                <i class="fas fa-file-signature"></i>
+                <span class="sidebar-label">Обращения</span>
+            </div>
+        </a>
+        <a href="{% url 'dashboard:event_listview' %}">
+            <div class="sidebar-nav-item {% if url_name|slice:':5' == 'event' %}active{% endif %}">
+                <i class="fas fa-calendar-alt"></i>
+                <span class="sidebar-label">События</span>
+            </div>
+        </a>
+        <a href="{% url 'dashboard:announcement_listview' %}">
+            <div class="sidebar-nav-item {% if url_name|slice:':12' == 'announcement' %}active{% endif %}">
+                <i class="fas fa-bullhorn"></i>
+                <span class="sidebar-label">Объявления</span>
+                {% if unread_announcements_count %}
+                <span class="sidebar-badge">{{ unread_announcements_count }}</span>
+                {% endif %}
+            </div>
+        </a>
+        <a href="{% url 'dashboard:vacancy_listview' %}">
+            <div class="sidebar-nav-item {% if url_name|slice:':7' == 'vacancy' %}active{% endif %}">
+                <i class="fas fa-briefcase"></i>
+                <span class="sidebar-label">Вакансии</span>
+            </div>
+        </a>
+        <a href="{% url 'dashboard:statistic_listview' %}">
+            <div class="sidebar-nav-item {% if url_name|slice:':9' == 'statistic' %}active{% endif %}">
+                <i class="fas fa-chart-bar"></i>
+                <span class="sidebar-label">Статистика</span>
+            </div>
+        </a>
+        <a href="{% url 'dashboard:quote_listview' %}">
+            <div class="sidebar-nav-item {% if url_name|slice:':5' == 'quote' %}active{% endif %}">
+                <i class="fas fa-quote-right"></i>
+                <span class="sidebar-label">Цитаты</span>
+            </div>
+        </a>
+        <a href="{% url 'dashboard:user_listview' %}">
+            <div class="sidebar-nav-item {% if url_name|slice:':4' == 'user' %}active{% endif %}">
+                <i class="fas fa-users"></i>
+                <span class="sidebar-label">Пользователи</span>
+            </div>
+        </a>
+        <a href="{% url 'dashboard:settings_updateview' %}">
+            <div class="sidebar-nav-item {% if url_name|slice:':8' == 'settings' %}active{% endif %}">
+                <i class="fas fa-cog"></i>
+                <span class="sidebar-label">Настройки</span>
+            </div>
+        </a>
+        <a href="{% url 'admin:index' %}">
+            <div class="sidebar-nav-item">
+                <i class="fas fa-shield-alt"></i>
+                <span class="sidebar-label">Администрирование</span>
+            </div>
+        </a>
+    </nav>
+
+    <div class="sidebar-bottom absolute bottom-0 left-0 right-0 p-5 border-t border-white/10">
+        <div class="flex gap-3 justify-center">
+            <i class="fab fa-vk text-xl cursor-pointer hover:opacity-80"></i>
+            <i class="fab fa-youtube text-xl cursor-pointer hover:opacity-80"></i>
+            <i class="fab fa-telegram text-xl cursor-pointer hover:opacity-80"></i>
+        </div>
+    </div>
+</aside>
+{% endwith %}

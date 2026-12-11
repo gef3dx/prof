@@ -1,0 +1,86 @@
+{% extends 'base.html' %}
+
+{% block title %}
+        Новости
+{% endblock %}
+
+{% block meta_description %}Все новости {{ site_settings.site_name }}. Актуальная информация о деятельности профсоюзов республики.{% endblock %}
+
+{% block og_tags %}
+<meta property="og:title" content="Новости — {{ site_settings.site_name }}">
+<meta property="og:description" content="Все новости {{ site_settings.site_name }}. Актуальная информация о деятельности профсоюзов республики.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="{{ site_settings.site_name }}">
+<meta property="og:url" content="{{ request.build_absolute_uri }}">
+{% endblock %}
+
+{% block content %}
+
+<!-- Main Content -->
+<div class="container mx-auto px-4 py-3 md:py-8 max-w-7xl">
+
+        <!-- Left Column -->
+        <div class="">
+            <!-- Breadcrumbs -->
+            <nav class="breadcrumb mb-6">
+                <a href="/">Главная</a>
+                <span class="separator"><i class="fas fa-chevron-right text-xs"></i></span>
+                <span class="current">Новости</span>
+            </nav>
+            <h2 class="text-2xl md:text-3xl font-bold text-[#325c92] mb-6 md:mb-8 section-title">Новости и события</h2>
+
+            <div class="space-y-4 md:space-y-6">
+                {% for news in page_obj %}
+                <a class="py-4" href="{% url 'one_news' news.slug %}">
+                    <div class="mb-4 news-item bg-white rounded-xl shadow-md p-4 md:p-6 hover:shadow-lg transition">
+                        <div class="flex gap-4">
+                            <img src="{% if news.img %}{{ news.img.url }}{% else %}https://picsum.photos/id/20/100/100{% endif %}" alt="Новость" class="news-image">
+                            <div class="flex-1">
+                                <div class="flex items-center gap-2 mb-2 flex-wrap">
+                                    <div class="bg-[#353898] text-white px-3 py-1 rounded-lg text-xs font-bold">{{news.published_date|date:"d F Y"}}</div>
+                                    <div class="bg-[#353898] text-white px-3 py-1 rounded-lg text-xs font-bold">{{news.category}}</div>
+                                </div>
+                                <h3 class="text-base md:text-xl font-bold text-[#325c92] mb-2">{{news.title}}</h3>
+                                <p class="text-gray-600 text-sm md:text-base mb-2 py-1">{{news.description}}</p>
+                            </div>
+                        </div>
+                    </div>
+                </a>
+                {% endfor %}
+            </div>
+
+            <div class="flex justify-center items-center space-x-2 mt-8">
+                {% if page_obj.has_previous %}
+                    <a href="?page={{ page_obj.previous_page_number }}"
+                       class="px-4 py-2 bg-gray-200 text-gray-700 rounded-lg hover:bg-gray-300 transition-colors duration-200">
+                        ← Предыдущая
+                    </a>
+                {% else %}
+                    <span class="px-4 py-2 bg-gray-100 text-gray-400 rounded-lg cursor-not-allowed">
+                        ← Предыдущая
+                    </span>
+                {% endif %}
+
+                <span>
+                    Страница {{ page_obj.number }} из {{ page_obj.paginator.num_pages }}
+                </span>
+
+                {% if page_obj.has_next %}
+                    <a href="?page={{ page_obj.next_page_number }}"
+                       class="px-4 py-2 bg-gray-200 text-gray-700 rounded-lg hover:bg-gray-300 transition-colors duration-200">
+                        Следующая →
+                    </a>
+                {% else %}
+                    <span class="px-4 py-2 bg-gray-100 text-gray-400 rounded-lg cursor-not-allowed">
+                        Следующая →
+                    </span>
+                {% endif %}
+            </div>
+        </div>
+
+
+
+</div>
+
+
+{% endblock %}

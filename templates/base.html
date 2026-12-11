@@ -1,0 +1,50 @@
+{% load static tailwind_tags %}
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="{% block meta_description %}{{ site_settings.site_description }}{% endblock %}">
+    <meta name="keywords" content="{% block meta_keywords %}{{ site_settings.site_keywords }}{% endblock %}">
+    <meta name="yandex-verification" content="{{ site_settings.yandex_verification }}">
+    <title>{% block title %}{{ site_settings.site_name }}{% endblock %}</title>
+    <link rel="canonical" href="{{ request.build_absolute_uri }}">
+    <link rel="icon" type="image/x-icon" href="{% static 'favicon.ico' %}">
+    <link rel="shortcut icon" type="image/x-icon" href="{% static 'favicon.ico' %}">
+    {% block og_tags %}
+    <meta property="og:title" content="{{ site_settings.site_name }}">
+    <meta property="og:description" content="{{ site_settings.site_description }}">
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="{{ site_settings.site_name }}">
+    <meta property="og:url" content="{{ request.build_absolute_uri }}">
+    {% endblock %}
+    {% tailwind_css %}
+    <link rel="stylesheet" href="{% static 'css/fontawesome.css' %}">
+    <link rel="stylesheet" href="{% static 'css/style.css' %}">
+    <link rel="stylesheet" href="{% static 'css/accessibility.css' %}">
+</head>
+<body>
+    {% include 'components/header.html' %}
+    {% if request.path == '/' %}
+        {% include 'components/carousel.html' %}
+    {% endif %}
+    {% block content %}
+    {% endblock %}
+    {% include 'components/footer.html' %}
+
+    <!-- Cookie Modal -->
+    <div id="cookieModal" class="cookie-modal">
+        <div class="cookie-modal-content">
+            <div class="flex items-center gap-3">
+                <i class="fas fa-cookie-bite text-2xl text-[#353898]"></i>
+                <span class="text-sm text-gray-700">Мы используем файлы cookies для улучшения работы сайта. Продолжая использование, вы соглашаетесь с политикой обработки cookies.</span>
+            </div>
+            <div class="flex gap-3">
+                <button id="acceptCookies" class="bg-[#353898] text-white px-4 py-2 rounded-lg text-sm">Принять</button>
+                <button id="declineCookies" class="border border-gray-300 px-4 py-2 rounded-lg text-sm">Отклонить</button>
+            </div>
+        </div>
+    </div>
+    <script type="text/javascript" src="{% static 'js/main.js' %}?v=2" ></script>
+</body>
+</html>

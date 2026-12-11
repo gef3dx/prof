@@ -1,0 +1,252 @@
+.accessibility-controls {
+    display: none;
+    background: #353898;
+    color: #fff;
+}
+
+html.accessibility-mode {
+    font-size: var(--a11y-font-size, 20px);
+}
+
+html.accessibility-mode .accessibility-controls {
+    display: block !important;
+}
+
+html.accessibility-mode body {
+    background: #fff !important;
+    color: #000 !important;
+}
+
+html.accessibility-mode p,
+html.accessibility-mode li,
+html.accessibility-mode span,
+html.accessibility-mode h1,
+html.accessibility-mode h2,
+html.accessibility-mode h3,
+html.accessibility-mode h4,
+html.accessibility-mode h5,
+html.accessibility-mode h6,
+html.accessibility-mode div,
+html.accessibility-mode td,
+html.accessibility-mode th,
+html.accessibility-mode label {
+    color: #000 !important;
+}
+
+html.accessibility-mode a,
+html.accessibility-mode a span {
+    color: #00f !important;
+    text-decoration: underline !important;
+    font-weight: bold !important;
+}
+
+html.accessibility-mode a:visited {
+    color: #800080 !important;
+}
+
+html.accessibility-mode img {
+    border: 3px solid #000 !important;
+}
+
+html.accessibility-mode *:focus {
+    outline: 3px solid #f00 !important;
+    outline-offset: 2px !important;
+}
+
+html.accessibility-mode [class*="text-white"] {
+    color: #000 !important;
+}
+
+html.accessibility-mode [class*="text-gray"],
+html.accessibility-mode [class*="text-slate"],
+html.accessibility-mode [class*="text-primary"],
+html.accessibility-mode [class*="text-\["] {
+    color: #000 !important;
+}
+
+html.accessibility-mode body [class*="bg-"]:not([class*="bg-white"]) {
+    background-color: #fff !important;
+}
+
+html.accessibility-mode body [class*="bg-\[\#"],
+html.accessibility-mode body [class*="bg-\["] {
+    background-color: #fff !important;
+}
+
+html.accessibility-mode body header:not(.x) [class*="bg-primary"],
+html.accessibility-mode body header:not(.x) [class*="bg-"]:not([class*="bg-white"]) {
+    background-color: #000 !important;
+}
+
+html.accessibility-mode body header:not(.x) [class*="bg-primary"],
+html.accessibility-mode body header:not(.x) [class*="bg-primary"] *,
+html.accessibility-mode body header:not(.x) [class*="bg-"]:not([class*="bg-white"]),
+html.accessibility-mode body header:not(.x) [class*="bg-"]:not([class*="bg-white"]) * {
+    color: #fff !important;
+}
+
+html.accessibility-mode .accessibility-controls {
+    background: #000 !important;
+    border-bottom: 2px solid #fff !important;
+}
+
+html.accessibility-mode .accessibility-controls * {
+    color: #fff !important;
+}
+
+html.accessibility-mode .accessibility-controls button {
+    background: transparent !important;
+    border-color: #fff !important;
+    color: #fff !important;
+}
+
+html.accessibility-mode .accessibility-controls button:hover {
+    background: rgba(255,255,255,0.2) !important;
+}
+
+html.accessibility-mode .accessibility-controls [data-font-size="small"] {
+    font-size: 14px !important;
+}
+
+html.accessibility-mode .accessibility-controls [data-font-size="large"] {
+    font-size: 20px !important;
+}
+
+html.accessibility-mode body footer {
+    background-color: #fff !important;
+    border-top: 3px solid #000 !important;
+}
+
+html.accessibility-mode body footer * {
+    color: #000 !important;
+}
+
+html.accessibility-mode .btn-primary {
+    background-color: #fff !important;
+    color: #000 !important;
+    border: 3px solid #000 !important;
+}
+
+html.accessibility-mode .btn-outline {
+    border: 3px solid #000 !important;
+    color: #000 !important;
+}
+
+html.accessibility-mode body button,
+html.accessibility-mode body input,
+html.accessibility-mode body select,
+html.accessibility-mode body textarea {
+    border: 2px solid #000 !important;
+    color: #000 !important;
+    background: #fff !important;
+}
+
+html.accessibility-mode .section-title::after {
+    background: #000 !important;
+}
+
+html.accessibility-mode .news-item:hover {
+    border-left-color: #000 !important;
+    transform: none !important;
+}
+
+html.accessibility-mode .news-tag {
+    background-color: #fff !important;
+    color: #000 !important;
+    border: 2px solid #000 !important;
+}
+
+html.accessibility-mode .stat-card,
+html.accessibility-mode .service-card,
+html.accessibility-mode .timeline-content,
+html.accessibility-mode .news-item {
+    background-color: #fff !important;
+    border: 2px solid #000 !important;
+    box-shadow: none !important;
+}
+
+html.accessibility-mode .icon-container {
+    background-color: #fff !important;
+    border: 2px solid #000 !important;
+}
+
+html.accessibility-mode .icon-container i {
+    color: #000 !important;
+}
+
+html.accessibility-mode .quote-card {
+    background-color: #fff !important;
+    border: 2px solid #000 !important;
+}
+
+html.accessibility-mode .quote-card * {
+    color: #000 !important;
+}
+
+html.accessibility-mode .timeline-dot {
+    background: #000 !important;
+}
+
+html.accessibility-mode .carousel-btn {
+    background: #000 !important;
+    color: #fff !important;
+    border: 2px solid #fff !important;
+}
+
+html.accessibility-mode .carousel-dot {
+    background: #666 !important;
+}
+
+html.accessibility-mode .carousel-dot.active {
+    background: #000 !important;
+}
+
+html.accessibility-mode .cookie-modal {
+    background: #fff !important;
+    border-top: 4px solid #000 !important;
+}
+
+html.accessibility-mode .cookie-modal * {
+    color: #000 !important;
+}
+
+html.accessibility-mode .breadcrumb * {
+    color: #000 !important;
+}
+
+html.accessibility-mode table {
+    border-collapse: collapse !important;
+}
+
+html.accessibility-mode th,
+html.accessibility-mode td {
+    border: 2px solid #000 !important;
+    padding: 8px !important;
+}
+
+html.accessibility-mode .news-content h2,
+html.accessibility-mode .news-content h3 {
+    color: #000 !important;
+}
+
+html.accessibility-mode .mobile-menu {
+    background: #fff !important;
+}
+
+html.accessibility-mode .mobile-menu * {
+    color: #000 !important;
+}
+
+html.accessibility-mode .sidebar {
+    background: #fff !important;
+    border-right: 3px solid #000 !important;
+}
+
+html.accessibility-mode .sidebar * {
+    color: #000 !important;
+}
+
+html.accessibility-mode .sidebar .sidebar-nav-item.active {
+    background: #000 !important;
+    color: #fff !important;
+}

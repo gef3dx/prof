@@ -1,0 +1,162 @@
+{% load static tailwind_tags %}
+<!-- Header -->
+<header class="bg-white shadow-md sticky top-0 z-40">
+    <div class="bg-primary text-white py-2 px-4">
+        <div class="container mx-auto flex justify-between items-center flex-wrap gap-2 max-w-7xl">
+            <div class="flex gap-3 text-xs md:text-sm flex-wrap">
+                <span class="flex items-center gap-1"><i class="far fa-clock"></i> <span class="hidden sm:inline">{{ site_settings.working_hours }}</span></span>
+                <a href="tel:{{ site_settings.phone|cut:' '|cut:'('|cut:')'|cut:'-' }}" class="flex items-center gap-1"><i class="fas fa-phone"></i> <span class="hidden sm:inline">{{ site_settings.phone }}</span></a>
+                <a href="mailto:{{ site_settings.email }}" class="flex items-center gap-1"><i class="fas fa-envelope"></i><span class="hidden sm:inline">{{ site_settings.email }}</span></a>
+            </div>
+            <div class="flex gap-3 text-xs md:text-sm">
+                <span class="flex items-center gap-1 cursor-pointer accessibility-toggle-wrap" data-accessibility-toggle>
+                    <i class="fas fa-eye"></i>
+                    <span class="hidden sm:inline accessibility-toggle-text">Версия для слабовидящих</span>
+                </span>
+                <a href="/dashboard" class="flex items-center gap-1 cursor-pointer"><i class="fas fa-sign-in-alt"></i> <span class="hidden sm:inline">Войти</span></a>
+            </div>
+        </div>
+    </div>
+
+    <div class="accessibility-controls" id="accessibilityControls">
+        <div class="container mx-auto px-4 max-w-7xl flex items-center gap-3 py-1.5 text-xs md:text-sm">
+            <span class="font-semibold">Размер шрифта:</span>
+            <button class="px-3 py-1 border border-white rounded hover:bg-white/20 transition" data-font-size="small">А</button>
+            <button class="px-3 py-1 border border-white rounded hover:bg-white/20 transition font-bold" data-font-size="normal">А+</button>
+            <button class="px-3 py-1 border border-white rounded hover:bg-white/20 transition font-bold text-lg" data-font-size="large">А++</button>
+            <span class="mx-2 opacity-50">|</span>
+            <span class="flex items-center gap-1 cursor-pointer hover:underline" data-accessibility-toggle>
+                <i class="fas fa-undo-alt"></i>
+                <span class="accessibility-toggle-text">Обычная версия</span>
+            </span>
+        </div>
+    </div>
+
+    <div class="container mx-auto px-4 py-3 flex justify-between items-center max-w-7xl">
+        <a href="/">
+        <div class="flex items-center gap-3">
+            <div class="h-10 w-10 md:h-12 md:w-12 rounded-lg flex items-center justify-center">
+                <img src="{% static 'img/logo.png' %}" />
+            </div>
+            <div class="text-[#353898] font-bold text-xs md:text-lg leading-tight max-w-[170px] md:max-w-none">
+                ФЕДЕРАЦИЯ ПРОФСОЮЗОВ<br>РЕСПУБЛИКИ СЕВЕРНАЯ ОСЕТИЯ-АЛАНИЯ
+            </div>
+        </div></a>
+        <div class="flex items-center gap-3">
+            <i class="fas fa-search text-[#353898] text-xl mobile-search-icon"></i>
+            <button id="menuToggle" class="mobile-menu-btn w-10 h-10 rounded-lg bg-gray-100 flex items-center justify-center">
+                <i class="fas fa-bars text-[#353898] text-xl"></i>
+            </button>
+            <div class="desktop-nav hidden md:flex gap-1 items-center">
+                {% for item in nav_items %}
+                {% if item.child_items %}
+                <div class="nav-item">
+                    <a href="{{ item.url }}" class="nav-link">{{ item.title }} <i class="fas fa-chevron-down nav-chevron"></i></a>
+                    <div class="nav-dropdown">
+                        <div class="nav-dropdown-panel">
+                            {% for child in item.child_items %}
+                            {% if child.child_items %}
+                            <div class="nav-item nav-sub">
+                                <a href="{{ child.url }}" class="nav-dropdown-link">{{ child.title }} <i class="fas fa-chevron-right nav-chevron"></i></a>
+                                <div class="nav-dropdown">
+                                    <div class="nav-dropdown-panel">
+                                        {% for grandchild in child.child_items %}
+                                        <a href="{{ grandchild.url }}" class="nav-dropdown-link">{{ grandchild.title }}</a>
+                                        {% endfor %}
+                                    </div>
+                                </div>
+                            </div>
+                            {% else %}
+                            <a href="{{ child.url }}" class="nav-dropdown-link">{{ child.title }}</a>
+                            {% endif %}
+                            {% endfor %}
+                        </div>
+                    </div>
+                </div>
+                {% else %}
+                <a href="{{ item.url }}" class="nav-link">{{ item.title }}</a>
+                {% endif %}
+                {% endfor %}
+            </div>
+        </div>
+    </div>
+</header>
+
+<!-- Mobile Menu -->
+<div id="mobileMenu" class="mobile-menu">
+    <div class="flex items-center justify-between px-5 py-4 border-b border-slate-100">
+        <div class="flex items-center gap-3">
+            <div class="h-10 w-10 rounded-lg flex items-center justify-center">
+                <img src="{% static 'img/logo.png' %}" />
+            </div>
+            <div class="text-[#353898] font-bold text-xs leading-tight max-w-[220px]">
+                ФЕДЕРАЦИЯ ПРОФСОЮЗОВ<br>РЕСПУБЛИКИ СЕВЕРНАЯ ОСЕТИЯ-АЛАНИЯ
+            </div>
+        </div>
+        <button id="closeMenuBtn" class="w-10 h-10 rounded-lg bg-gray-100 flex items-center justify-center" aria-label="Закрыть меню">
+            <i class="fas fa-times text-[#353898] text-xl"></i>
+        </button>
+    </div>
+
+    <div class="px-5 py-4">
+        <div class="flex items-center gap-2 bg-gray-100 rounded-lg px-4 py-2.5 mb-6">
+            <i class="fas fa-search text-gray-400"></i>
+            <input type="text" placeholder="Поиск по сайту" class="bg-transparent outline-none w-full text-sm">
+        </div>
+
+        <nav class="space-y-1">
+            {% for item in nav_items %}
+            <div class="nav-mobile-item">
+                <a href="{{ item.url }}" class="flex items-center justify-between py-3 px-2 rounded-lg hover:bg-gray-50 transition">
+                    <span class="font-medium text-[#353898]">{{ item.title }}</span>
+                    {% if item.child_items %}
+                    <i class="fas fa-chevron-down text-gray-300 text-xs nav-mobile-toggle"></i>
+                    {% else %}
+                    <i class="fas fa-chevron-right text-gray-300 text-xs"></i>
+                    {% endif %}
+                </a>
+                {% if item.child_items %}
+                <div class="nav-mobile-sub">
+                    {% for child in item.child_items %}
+                    <a href="{{ child.url }}" class="flex items-center justify-between py-2.5 pl-6 pr-2 rounded-lg hover:bg-gray-50 transition">
+                        <span class="text-sm text-[#353898]">{{ child.title }}</span>
+                        {% if child.child_items %}
+                        <i class="fas fa-chevron-down text-gray-300 text-xs nav-mobile-toggle"></i>
+                        {% endif %}
+                    </a>
+                    {% if child.child_items %}
+                    <div class="nav-mobile-sub">
+                        {% for grandchild in child.child_items %}
+                        <a href="{{ grandchild.url }}" class="block py-2.5 pl-10 pr-2 rounded-lg hover:bg-gray-50 transition">
+                            <span class="text-sm text-[#353898]">{{ grandchild.title }}</span>
+                        </a>
+                        {% endfor %}
+                    </div>
+                    {% endif %}
+                    {% endfor %}
+                </div>
+                {% endif %}
+            </div>
+            {% endfor %}
+        </nav>
+
+        <div class="border-t border-slate-100 mt-6 pt-6">
+            <h4 class="text-xs font-bold uppercase text-gray-400 mb-3">Контакты</h4>
+            <div class="space-y-3 text-sm">
+                <a href="tel:{{ site_settings.phone|cut:' '|cut:'('|cut:')'|cut:'-' }}" class="flex items-center gap-3 text-gray-700"><i class="fas fa-phone text-[#353898] w-5"></i>{{ site_settings.phone }}</a>
+                <a href="mailto:{{ site_settings.email }}" class="flex items-center gap-3 text-gray-700"><i class="fas fa-envelope text-[#353898] w-5"></i>{{ site_settings.email }}</a>
+                <p class="flex items-start gap-3 text-gray-700"><i class="fas fa-map-marker-alt text-[#353898] w-5 mt-1"></i>{{ site_settings.address }}</p>
+                <p class="flex items-center gap-3 text-gray-700"><i class="far fa-clock text-[#353898] w-5"></i>{{ site_settings.working_hours }}</p>
+            </div>
+        </div>
+
+        <div class="border-t border-slate-100 mt-6 pt-6 flex items-center gap-4">
+            <span class="flex items-center gap-2 cursor-pointer accessibility-toggle-wrap" data-accessibility-toggle>
+                <i class="fas fa-eye"></i> <span class="text-sm accessibility-toggle-text">Версия для слабовидящих</span>
+            </span>
+            <span class="ml-auto flex items-center gap-2 cursor-pointer">
+                <i class="fas fa-sign-in-alt"></i> <span class="text-sm">Войти</span>
+            </span>
+        </div>
+    </div>
+</div>

@@ -1,0 +1,202 @@
+{% extends 'dashboard/base.html' %}
+{% load static %}
+
+{% block title %}Главная{% endblock %}
+
+{% block content %}
+
+<div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-4 md:gap-6 mb-6">
+    <div class="bg-white rounded-2xl border border-slate-200 shadow-sm p-5">
+        <div class="flex items-center justify-between">
+            <div>
+                <p class="text-xs font-semibold text-gray-400 uppercase tracking-wide">Новости</p>
+                <p class="text-3xl font-bold text-slate-800 mt-1">{{ news_count }}</p>
+            </div>
+            <div class="w-12 h-12 rounded-xl bg-blue-50 text-[#325c92] flex items-center justify-center text-xl">
+                <i class="fas fa-newspaper"></i>
+            </div>
+        </div>
+    </div>
+    <div class="bg-white rounded-2xl border border-slate-200 shadow-sm p-5">
+        <div class="flex items-center justify-between">
+            <div>
+                <p class="text-xs font-semibold text-gray-400 uppercase tracking-wide">Слайды</p>
+                <p class="text-3xl font-bold text-slate-800 mt-1">{{ slides_count }}</p>
+            </div>
+            <div class="w-12 h-12 rounded-xl bg-green-50 text-green-600 flex items-center justify-center text-xl">
+                <i class="fas fa-images"></i>
+            </div>
+        </div>
+    </div>
+    <div class="bg-white rounded-2xl border border-slate-200 shadow-sm p-5">
+        <div class="flex items-center justify-between">
+            <div>
+                <p class="text-xs font-semibold text-gray-400 uppercase tracking-wide">Страницы</p>
+                <p class="text-3xl font-bold text-slate-800 mt-1">{{ pages_count }}</p>
+            </div>
+            <div class="w-12 h-12 rounded-xl bg-purple-50 text-purple-600 flex items-center justify-center text-xl">
+                <i class="fas fa-file-alt"></i>
+            </div>
+        </div>
+    </div>
+    <div class="bg-white rounded-2xl border border-slate-200 shadow-sm p-5">
+        <div class="flex items-center justify-between">
+            <div>
+                <p class="text-xs font-semibold text-gray-400 uppercase tracking-wide">Заявки</p>
+                <p class="text-3xl font-bold text-slate-800 mt-1">{{ joins_count }}</p>
+            </div>
+            <div class="w-12 h-12 rounded-xl bg-blue-50 text-blue-600 flex items-center justify-center text-xl">
+                <i class="fas fa-user-plus"></i>
+            </div>
+        </div>
+    </div>
+    <div class="bg-white rounded-2xl border border-slate-200 shadow-sm p-5">
+        <div class="flex items-center justify-between">
+            <div>
+                <p class="text-xs font-semibold text-gray-400 uppercase tracking-wide">Обращения</p>
+                <p class="text-3xl font-bold text-slate-800 mt-1">{{ appeals_count }}</p>
+            </div>
+            <div class="w-12 h-12 rounded-xl bg-yellow-50 text-yellow-600 flex items-center justify-center text-xl">
+                <i class="fas fa-file-signature"></i>
+            </div>
+        </div>
+    </div>
+    <div class="bg-white rounded-2xl border border-slate-200 shadow-sm p-5">
+        <div class="flex items-center justify-between">
+            <div>
+                <p class="text-xs font-semibold text-gray-400 uppercase tracking-wide">События</p>
+                <p class="text-3xl font-bold text-slate-800 mt-1">{{ events_count }}</p>
+            </div>
+            <div class="w-12 h-12 rounded-xl bg-teal-50 text-teal-600 flex items-center justify-center text-xl">
+                <i class="fas fa-calendar-alt"></i>
+            </div>
+        </div>
+    </div>
+    <div class="bg-white rounded-2xl border border-slate-200 shadow-sm p-5">
+        <div class="flex items-center justify-between">
+            <div>
+                <p class="text-xs font-semibold text-gray-400 uppercase tracking-wide">Объявления</p>
+                <p class="text-3xl font-bold text-slate-800 mt-1">{{ announcements_count }}</p>
+            </div>
+            <div class="w-12 h-12 rounded-xl bg-rose-50 text-rose-600 flex items-center justify-center text-xl">
+                <i class="fas fa-bullhorn"></i>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="grid grid-cols-1 lg:grid-cols-3 gap-4 md:gap-6">
+    <div class="bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden">
+        <div class="border-b border-slate-200 px-5 pt-4 pb-3 flex items-center justify-between">
+            <h2 class="font-bold text-slate-800">Последние новости</h2>
+            <a href="{% url 'dashboard:news_listview' %}" class="text-sm text-[#325c92] hover:underline">Все</a>
+        </div>
+        <div class="divide-y divide-slate-100">
+            {% for news in latest_news %}
+            <div class="px-5 py-3 flex items-center justify-between">
+                <div class="min-w-0 mr-4">
+                    <p class="text-sm font-medium text-slate-800 truncate">{{ news.title }}</p>
+                    <p class="text-xs text-gray-400 mt-0.5">{{ news.published_date|date:"d.m.Y" }}</p>
+                </div>
+                <span class="shrink-0 {% if news.is_published %}text-green-500{% else %}text-red-400{% endif %}">
+                    <i class="fas fa-circle text-[6px]"></i>
+                </span>
+            </div>
+            {% empty %}
+            <div class="px-5 py-8 text-center text-sm text-gray-400">Новостей пока нет</div>
+            {% endfor %}
+        </div>
+    </div>
+
+    <div class="bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden">
+        <div class="border-b border-slate-200 px-5 pt-4 pb-3 flex items-center justify-between">
+            <h2 class="font-bold text-slate-800">Последние заявки</h2>
+            <a href="{% url 'dashboard:join_listview' %}" class="text-sm text-[#325c92] hover:underline">Все</a>
+        </div>
+        <div class="divide-y divide-slate-100">
+            {% for join in latest_joins %}
+            <div class="px-5 py-3 flex items-center justify-between">
+                <div class="min-w-0 mr-4">
+                    <p class="text-sm font-medium text-slate-800 truncate">{{ join.get_full_name }}</p>
+                    <p class="text-xs text-gray-400 mt-0.5">{{ join.date_bid|date:"d.m.Y H:i" }}</p>
+                </div>
+                <span class="shrink-0 text-xs font-medium px-2 py-0.5 rounded-full bg-blue-100 text-blue-700">
+                    Заявка
+                </span>
+            </div>
+            {% empty %}
+            <div class="px-5 py-8 text-center text-sm text-gray-400">Заявок пока нет</div>
+            {% endfor %}
+        </div>
+    </div>
+
+    <div class="bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden">
+        <div class="border-b border-slate-200 px-5 pt-4 pb-3 flex items-center justify-between">
+            <h2 class="font-bold text-slate-800">Последние обращения</h2>
+            <a href="{% url 'dashboard:appeal_listview' %}" class="text-sm text-[#325c92] hover:underline">Все</a>
+        </div>
+        <div class="divide-y divide-slate-100">
+            {% for appeal in latest_appeals %}
+            <div class="px-5 py-3 flex items-center justify-between">
+                <div class="min-w-0 mr-4">
+                    <p class="text-sm font-medium text-slate-800 truncate">{{ appeal.them }}</p>
+                    <p class="text-xs text-gray-400 mt-0.5">{{ appeal.date_bid|date:"d.m.Y H:i" }}</p>
+                </div>
+                <span class="shrink-0 text-xs font-medium px-2 py-0.5 rounded-full bg-yellow-100 text-yellow-700">
+                    Обращение
+                </span>
+            </div>
+            {% empty %}
+            <div class="px-5 py-8 text-center text-sm text-gray-400">Обращений пока нет</div>
+            {% endfor %}
+        </div>
+    </div>
+
+    <div class="bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden">
+        <div class="border-b border-slate-200 px-5 pt-4 pb-3 flex items-center justify-between">
+            <h2 class="font-bold text-slate-800">Ближайшие события</h2>
+            <a href="{% url 'dashboard:event_listview' %}" class="text-sm text-[#325c92] hover:underline">Все</a>
+        </div>
+        <div class="divide-y divide-slate-100">
+            {% for event in upcoming_events %}
+            <div class="px-5 py-3 flex items-center justify-between">
+                <div class="min-w-0 mr-4">
+                    <p class="text-sm font-medium text-slate-800 truncate">{{ event.title }}</p>
+                    <p class="text-xs text-gray-400 mt-0.5">{{ event.start_at|date:"d.m.Y H:i" }}{% if event.location %} · {{ event.location }}{% endif %}</p>
+                </div>
+                <span class="shrink-0 text-xs font-medium px-2 py-0.5 rounded-full bg-teal-100 text-teal-700">
+                    Событие
+                </span>
+            </div>
+            {% empty %}
+            <div class="px-5 py-8 text-center text-sm text-gray-400">Предстоящих событий нет</div>
+            {% endfor %}
+        </div>
+    </div>
+
+    <div class="bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden">
+        <div class="border-b border-slate-200 px-5 pt-4 pb-3 flex items-center justify-between">
+            <h2 class="font-bold text-slate-800">Объявления</h2>
+            <a href="{% url 'dashboard:announcement_listview' %}" class="text-sm text-[#325c92] hover:underline">Все</a>
+        </div>
+        <div class="divide-y divide-slate-100">
+            {% for announcement in latest_announcements %}
+            <a href="{% url 'dashboard:announcement_detailview' announcement.id %}" class="px-5 py-3 flex items-center justify-between hover:bg-slate-50 transition {% if announcement.id not in read_ids %}bg-blue-50/50{% endif %}">
+                <div class="min-w-0 mr-4">
+                    <p class="text-sm font-medium text-slate-800 truncate">{{ announcement.title }}</p>
+                    <p class="text-xs text-gray-400 mt-0.5">{{ announcement.created_at|date:"d.m.Y H:i" }}</p>
+                </div>
+                {% if announcement.id not in read_ids %}
+                <span class="shrink-0 text-xs font-medium px-2 py-0.5 rounded-full bg-blue-100 text-blue-700">Новое</span>
+                {% else %}
+                <span class="shrink-0 text-xs font-medium px-2 py-0.5 rounded-full bg-slate-100 text-slate-500">Прочитано</span>
+                {% endif %}
+            </a>
+            {% empty %}
+            <div class="px-5 py-8 text-center text-sm text-gray-400">Объявлений пока нет</div>
+            {% endfor %}
+        </div>
+    </div>
+</div>
+
+{% endblock %}

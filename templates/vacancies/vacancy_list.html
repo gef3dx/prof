@@ -1,0 +1,57 @@
+{% extends 'base.html' %}
+
+{% block title %}Вакансии{% endblock %}
+
+{% block meta_description %}Вакансии {{ site_settings.site_name }}. Актуальные предложения о работе в профсоюзных организациях республики.{% endblock %}
+
+{% block og_tags %}
+<meta property="og:title" content="Вакансии — {{ site_settings.site_name }}">
+<meta property="og:description" content="Вакансии {{ site_settings.site_name }}. Актуальные предложения о работе в профсоюзных организациях республики.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="{{ site_settings.site_name }}">
+<meta property="og:url" content="{{ request.build_absolute_uri }}">
+{% endblock %}
+
+{% block content %}
+<div class="container mx-auto px-4 py-3 md:py-8 max-w-7xl">
+    <nav class="breadcrumb mb-6">
+        <a href="/">Главная</a>
+        <span class="separator"><i class="fas fa-chevron-right text-xs"></i></span>
+        <span class="current">Вакансии</span>
+    </nav>
+    <h2 class="text-2xl md:text-3xl font-bold text-[#325c92] mb-6 md:mb-8 section-title">Вакансии</h2>
+
+    <div class="grid grid-cols-1 md:grid-cols-2 gap-5 md:gap-6">
+        {% for vacancy in vacancies %}
+        <div class="bg-white rounded-2xl shadow-md border border-slate-100 p-5 md:p-6 hover:shadow-lg transition">
+            <div class="flex items-center gap-2 mb-3 flex-wrap">
+                <span class="bg-[#353898] text-white px-3 py-1 rounded-lg text-xs font-bold">{{ vacancy.published_date|date:"d F Y" }}</span>
+                <span class="bg-[#353898] text-white px-3 py-1 rounded-lg text-xs font-bold">{{ vacancy.profsoyuz }}</span>
+            </div>
+            <h3 class="text-lg md:text-xl font-bold text-[#353898] mb-3">{{ vacancy.position }}</h3>
+            {% if vacancy.description %}
+            <p class="text-gray-600 text-sm md:text-base mb-4">{{ vacancy.description }}</p>
+            {% endif %}
+            <div class="space-y-1.5 text-sm md:text-base text-gray-700 mb-4">
+                {% if vacancy.salary %}
+                <p class="flex items-center gap-2"><i class="fas fa-ruble-sign text-[#353898] w-5"></i>{{ vacancy.salary }}</p>
+                {% endif %}
+                {% if vacancy.schedule %}
+                <p class="flex items-center gap-2"><i class="far fa-clock text-[#353898] w-5"></i>{{ vacancy.schedule }}</p>
+                {% endif %}
+                {% if vacancy.address %}
+                <p class="flex items-center gap-2"><i class="fas fa-map-marker-alt text-[#353898] w-5"></i>{{ vacancy.address }}</p>
+                {% endif %}
+            </div>
+            <a href="{% url 'vacancy_detail' vacancy.id %}" class="inline-flex items-center gap-2 text-[#353898] font-bold text-sm hover:underline">
+                Подробнее <i class="fas fa-arrow-right text-xs"></i>
+            </a>
+        </div>
+        {% empty %}
+        <div class="col-span-full bg-white rounded-2xl shadow-md border border-slate-100 p-10 text-center text-gray-500">
+            Актуальных вакансий пока нет
+        </div>
+        {% endfor %}
+    </div>
+</div>
+{% endblock %}

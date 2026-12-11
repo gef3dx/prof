@@ -1,0 +1,169 @@
+{% load static %}
+<!-- Hero Section with Carousel -->
+<section class="relative text-white overflow-hidden">
+    <div class="carousel-container relative">
+        <div class="carousel-track" id="carouselTrack">
+            {% for slide in slides %}
+            <div class="carousel-slide">
+                <!-- Фоновое изображение -->
+                <div class="slide-bg" style="background: url('{% get_media_prefix %}{{slide.img}}');
+                        position: absolute;
+                        top: 0;
+                        left: 0;
+                        width: 100%;
+                        height: 100%;
+                        background-size: cover;
+                        background-position: center center;
+                        background-repeat: no-repeat;">
+                </div>
+
+                <!-- СЛОЙ ЗАТЕМНЕНИЯ -->
+                <div class="slide-overlay"></div>
+
+                <!-- Контент -->
+                <div class="slide-content py-10 md:py-28 px-4 text-center">
+                    <div class="container mx-auto max-w-6xl relative z-10">
+                        <h1 class="text-2xl md:text-6xl font-extrabold mb-4 md:mb-7 leading-tight break-words">
+                            {{ slide.title }}
+                        </h1>
+                        <p class="text-base md:text-2xl mb-6 md:mb-12 opacity-95 max-w-2xl mx-auto">
+                            {{ slide.description }}
+                        </p>
+                        <div class="flex flex-wrap justify-center gap-4 md:gap-6">
+                            <a class="btn-outline text-base md:text-lg px-6 md:px-8 py-3 md:py-4" href="{{ slide.link }}">Узнать больше</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            {% endfor %}
+        </div>
+
+        <!-- Кнопки навигации -->
+        <button class="carousel-btn carousel-btn-prev" id="prevBtn">
+            <i class="fas fa-chevron-left"></i>
+        </button>
+        <button class="carousel-btn carousel-btn-next" id="nextBtn">
+            <i class="fas fa-chevron-right"></i>
+        </button>
+
+        <!-- Точки индикаторы -->
+        <div class="carousel-dots" id="carouselDots">
+            {% for slide in slides %}
+                <span class="carousel-dot {% if forloop.first %}active{% endif %}" data-index="{{forloop.counter0}}"></span>
+            {% endfor %}
+        </div>
+    </div>
+</section>
+
+<style>
+    /* Стили для затемнения */
+    .slide-overlay {
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        background: rgba(0, 0, 0, 0.5); /* 50% черное затемнение */
+        z-index: 1;
+    }
+
+    /* Вариант с градиентным затемнением (раскомментируйте если нужно) */
+    /*
+    .slide-overlay {
+        background: linear-gradient(
+            to bottom,
+            rgba(0, 0, 0, 0.7) 0%,
+            rgba(0, 0, 0, 0.3) 50%,
+            rgba(0, 0, 0, 0.7) 100%
+        );
+    }
+    */
+
+    /* Контент поверх затемнения */
+    .slide-content {
+        position: relative;
+        z-index: 2;
+    }
+
+    /* Затемнение для мобильных устройств */
+    @media (max-width: 768px) {
+        .slide-overlay {
+            background: rgba(0, 0, 0, 0.6);
+        }
+    }
+</style>
+
+<script>
+    // Карусель - исправленная версия
+    (function() {
+        // Ждем загрузки DOM
+        if (document.readyState === 'loading') {
+            document.addEventListener('DOMContentLoaded', initCarousel);
+        } else {
+            initCarousel();
+        }
+
+        function initCarousel() {
+            const track = document.getElementById('carouselTrack');
+            const slides = document.querySelectorAll('.carousel-slide');
+            const prevBtn = document.getElementById('prevBtn');
+            const nextBtn = document.getElementById('nextBtn');
+            const dots = document.querySelectorAll('.carousel-dot');
+
+            if (!track || slides.length === 0) {
+                console.error('Карусель: не найдены элементы');
+                return;
+            }
+
+            let currentIndex = 0;
+            const totalSlides = slides.length;
+
+            function updateCarousel() {
+                track.style.transform = `translateX(-${currentIndex * 100}%)`;
+                dots.forEach((dot, index) => {
+                    if (index === currentIndex) {
+                        dot.classList.add('active');
+                    } else {
+                        dot.classList.remove('active');
+                    }
+                });
+            }
+
+            function nextSlide() {
+                currentIndex = (currentIndex + 1) % totalSlides;
+                updateCarousel();
+            }
+
+            function prevSlide() {
+                currentIndex = (currentIndex - 1 + totalSlides) % totalSlides;
+                updateCarousel();
+            }
+
+            if (prevBtn) prevBtn.addEventListener('click', prevSlide);
+            if (nextBtn) nextBtn.addEventListener('click', nextSlide);
+
+            dots.forEach((dot, index) => {
+                dot.addEventListener('click', () => {
+                    currentIndex = index;
+                    updateCarousel();
+                });
+            });
+
+            let autoSlideInterval = setInterval(nextSlide, 5000);
+
+            const carouselContainer = document.querySelector('.carousel-container');
+            if (carouselContainer) {
+                carouselContainer.addEventListener('mouseenter', () => {
+                    clearInterval(autoSlideInterval);
+                });
+                carouselContainer.addEventListener('mouseleave', () => {
+                    autoSlideInterval = setInterval(nextSlide, 5000);
+                });
+            }
+
+            // Начальная инициализация
+            updateCarousel();
+            console.log('Карусель инициализирована, слайдов:', totalSlides);
+        }
+    })();
+</script>

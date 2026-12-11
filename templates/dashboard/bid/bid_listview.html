@@ -1,0 +1,54 @@
+{% extends 'dashboard/base.html' %}
+
+{% block title %}Заявки и обращения{% endblock %}
+
+{% block content %}
+<div class="bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden mb-6 md:mb-8">
+    <div class="border-b border-slate-200 px-4 pt-4 pb-3 md:px-5 md:pt-5 md:pb-4">
+        <h1 class="text-2xl font-bold text-slate-800">Заявки и обращения</h1>
+    </div>
+    <div class="block overflow-x-auto custom-scroll">
+        <table class="w-full text-xs md:text-sm min-w-[700px]">
+            <thead class="bg-slate-50 border-b border-slate-200">
+                <tr class="text-left text-slate-600">
+                    <th class="px-3 md:px-5 py-2 md:py-3">Дата</th>
+                    <th class="px-3 md:px-5 py-2 md:py-3">Тип</th>
+                    <th class="px-3 md:px-5 py-2 md:py-3">Тема</th>
+                    <th class="px-3 md:px-5 py-2 md:py-3">Имя</th>
+                    <th class="px-3 md:px-5 py-2 md:py-3">Фамилия</th>
+                    <th class="px-3 md:px-5 py-2 md:py-3">Профсоюз</th>
+                    <th class="px-3 md:px-5 py-2 md:py-3"></th>
+                </tr>
+            </thead>
+            <tbody class="divide-y divide-slate-100">
+                {% for bid in bids %}
+                <tr class="table-row-hover">
+                    <td class="px-3 md:px-5 py-2 md:py-3 whitespace-nowrap">{{ bid.date_bid|date:"d.m.Y H:i" }}</td>
+                    <td class="px-3 md:px-5 py-2 md:py-3">
+                        {% if bid.type_bid == "join" %}
+                            <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-blue-100 text-blue-800">Вступление</span>
+                        {% else %}
+                            <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-yellow-100 text-yellow-800">Обращение</span>
+                        {% endif %}
+                    </td>
+                    <td class="px-3 md:px-5 py-2 md:py-3 font-medium">{{ bid.them }}</td>
+                    <td class="px-3 md:px-5 py-2 md:py-3">{{ bid.name }}</td>
+                    <td class="px-3 md:px-5 py-2 md:py-3">{{ bid.first_name }}</td>
+                    <td class="px-3 md:px-5 py-2 md:py-3">{{ bid.user }}</td>
+                    <td class="px-3 md:px-5 py-2 md:py-3">
+                        <a href="{% url 'dashboard:bid_detailview' bid.id %}" class="text-primary-600 hover:text-primary-800 transition p-1" title="Просмотр">
+                            <svg class="w-4 h-4 md:w-5 md:h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"/><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z"/></svg>
+                        </a>
+                    </td>
+                </tr>
+                {% empty %}
+                <tr>
+                    <td colspan="7" class="px-3 md:px-5 py-8 text-center text-gray-500">Заявок пока нет</td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+    {% include 'dashboard/components/pagination.html' %}
+</div>
+{% endblock %}

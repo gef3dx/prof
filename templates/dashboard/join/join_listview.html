@@ -1,0 +1,57 @@
+{% extends 'dashboard/base.html' %}
+
+{% block title %}Заявки на вступление{% endblock %}
+
+{% block content %}
+<div class="bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden mb-6 md:mb-8">
+    <div class="border-b border-slate-200 px-4 pt-4 pb-3 md:px-5 md:pt-5 md:pb-4 flex items-center justify-between gap-3">
+        <h1 class="text-2xl font-bold text-slate-800">Заявки на вступление</h1>
+        <a href="{% url 'dashboard:join_createview' %}" class="btn-primary px-4 py-2 text-sm">
+            <i class="fas fa-plus mr-1.5"></i> Добавить
+        </a>
+    </div>
+    <div class="block overflow-x-auto custom-scroll">
+        <table class="w-full text-xs md:text-sm min-w-[760px]">
+            <thead class="bg-slate-50 border-b border-slate-200">
+                <tr class="text-left text-slate-600">
+                    <th class="px-3 md:px-5 py-2 md:py-3">Дата</th>
+                    <th class="px-3 md:px-5 py-2 md:py-3">ФИО</th>
+                    <th class="px-3 md:px-5 py-2 md:py-3">Должность</th>
+                    <th class="px-3 md:px-5 py-2 md:py-3">Место работы</th>
+                    <th class="px-3 md:px-5 py-2 md:py-3">Профсоюз</th>
+                    <th class="px-3 md:px-5 py-2 md:py-3 text-right">Действия</th>
+                </tr>
+            </thead>
+            <tbody class="divide-y divide-slate-100">
+                {% for join in joins %}
+                <tr class="table-row-hover">
+                    <td class="px-3 md:px-5 py-2 md:py-3 whitespace-nowrap">{{ join.date_bid|date:"d.m.Y H:i" }}</td>
+                    <td class="px-3 md:px-5 py-2 md:py-3 font-medium">{{ join.get_full_name }}</td>
+                    <td class="px-3 md:px-5 py-2 md:py-3">{{ join.position }}</td>
+                    <td class="px-3 md:px-5 py-2 md:py-3">{{ join.workplace }}</td>
+                    <td class="px-3 md:px-5 py-2 md:py-3">{{ join.user }}</td>
+                    <td class="px-3 md:px-5 py-2 md:py-3">
+                        <div class="flex justify-end gap-1">
+                            <a href="{% url 'dashboard:join_detailview' join.id %}" class="text-primary-600 hover:text-primary-800 transition p-1" title="Просмотр">
+                                <svg class="w-4 h-4 md:w-5 md:h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"/><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z"/></svg>
+                            </a>
+                            <a href="{% url 'dashboard:join_updateview' join.id %}" class="text-slate-500 hover:text-slate-700 transition p-1" title="Редактировать">
+                                <i class="fas fa-pen"></i>
+                            </a>
+                            <a href="{% url 'dashboard:join_deleteview' join.id %}" class="text-red-500 hover:text-red-700 transition p-1" title="Удалить">
+                                <i class="fas fa-trash-alt"></i>
+                            </a>
+                        </div>
+                    </td>
+                </tr>
+                {% empty %}
+                <tr>
+                    <td colspan="6" class="px-3 md:px-5 py-8 text-center text-gray-500">Заявок пока нет</td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+    {% include 'dashboard/components/pagination.html' %}
+</div>
+{% endblock %}

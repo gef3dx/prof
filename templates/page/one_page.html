@@ -1,0 +1,53 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}
+    {{page.title}}
+{% endblock %}
+
+{% block meta_description %}{{page.description}}{% endblock %}
+
+{% block meta_keywords %}{{page.keywords}}{% endblock %}
+
+{% block og_tags %}
+<meta property="og:title" content="{{page.title}} — {{ site_settings.site_name }}">
+<meta property="og:description" content="{{page.description}}">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="{{ site_settings.site_name }}">
+<meta property="og:url" content="{{ request.build_absolute_uri }}">
+{% if page.img %}<meta property="og:image" content="{{ request.scheme }}://{{ request.get_host }}{{ page.img.url }}">{% endif %}
+{% endblock %}
+
+{% block content %}
+
+<div class="container mx-auto px-4 py-8 max-w-7xl">
+    <nav class="breadcrumb mb-6">
+        <a href="/">Главная</a>
+        <span class="separator"><i class="fas fa-chevron-right text-xs"></i></span>
+        <span class="current">{{page.title}}</span>
+    </nav>
+
+    <h1 class="text-2xl md:text-3xl font-bold text-[#353898] mb-6">{{page.title}}</h1>
+
+    {% if page.img %}
+    <div class="mb-6">
+        <img src="{{ page.img.url }}" alt="{{ page.title }}" class="w-full max-h-96 object-cover rounded-xl">
+    </div>
+    {% endif %}
+
+    <div class="news-content">
+        {{ page.content|safe }}
+    </div>
+
+    {% if page.files.exists %}
+    <div class="mt-6 p-4 bg-gray-50 rounded-xl space-y-2">
+        {% for pf in page.files.all %}
+        <a href="{{ pf.file.url }}" class="block text-[#353898] font-bold hover:underline" download>
+            <i class="fas fa-download mr-2"></i>{{ pf.file.name }}
+        </a>
+        {% endfor %}
+    </div>
+    {% endif %}
+</div>
+
+{% endblock %}

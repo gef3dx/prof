@@ -1,0 +1,54 @@
+{% block news_block %}
+<section class="py-10 md:py-16 bg-white">
+    <div class="container mx-auto px-4 max-w-7xl">
+        <h2 class="text-2xl md:text-3xl font-bold text-[#353898] mb-8 md:mb-12 section-title">Новости и события</h2>
+
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-6 md:gap-8">
+            {% with page_obj.object_list|first as news %}
+            {% if news %}
+            <!-- Блок 1: большая новость слева -->
+            <div class="big-new-card bg-white rounded-xl border border-slate-100 overflow-hidden">
+                <a href="{% url 'one_news' news.slug %}" class="big-new-card__img block">
+                    <img src="{% if news.img %}{{ news.img.url }}{% else %}https://picsum.photos/id/20/600/400{% endif %}" alt="{{ news.title }}" class="w-full h-60 md:h-80 object-cover">
+                </a>
+                <div class="big-new-card__content p-5 md:p-6">
+                    <div class="flex items-center gap-2 mb-2 flex-wrap">
+                        <span class="big-new-card__date text-xs font-bold text-[#353898]">{{ news.published_date|date:"d F Y" }}</span>
+                        <a class="big-new-card__cat text-xs font-semibold text-[#325c92] hover:underline" href="{% url 'prof_news' news.category.pk %}">{{ news.category }}</a>
+                    </div>
+                    <a href="{% url 'one_news' news.slug %}" class="big-new-card__title block text-lg md:text-2xl font-bold text-[#353898] mb-2 hover:underline">
+                        {{ news.title }}
+                    </a>
+                    <div class="big-new-card__text text-gray-600 text-sm md:text-base">{{ news.description }}</div>
+                </div>
+            </div>
+            {% endif %}
+            {% endwith %}
+
+            <!-- Блок 2: четыре отдельные маленькие новости справа -->
+            <div class="space-y-4">
+                {% for news in page_obj.object_list|slice:"1:5" %}
+                <div class="news-mini-card flex gap-4 p-3 md:p-4 rounded-lg border border-slate-200 shadow-sm hover:shadow-md transition bg-white">
+                    <a href="{% url 'one_news' news.slug %}" class="shrink-0">
+                        <img src="{% if news.img %}{{ news.img.url }}{% else %}https://picsum.photos/id/20/200/150{% endif %}" alt="{{ news.title }}" class="w-24 h-20 md:w-28 md:h-24 object-cover rounded-lg">
+                    </a>
+                    <div class="min-w-0">
+                        <div class="flex items-center gap-2 mb-1 flex-wrap">
+                            <span class="news-mini-card__date text-xs font-bold text-[#353898]">{{ news.published_date|date:"d F Y" }}</span>
+                            <a class="news-mini-card__cat text-xs font-semibold text-[#325c92] hover:underline" href="{% url 'prof_news' news.category.pk %}">{{ news.category }}</a>
+                        </div>
+                        <a href="{% url 'one_news' news.slug %}" class="news-mini-card__title block text-base font-semibold text-gray-800 hover:text-[#353898] leading-snug">{{ news.title }}</a>
+                    </div>
+                </div>
+                {% empty %}
+                <div class="p-4 text-gray-500 text-sm">Новостей пока нет</div>
+                {% endfor %}
+            </div>
+        </div>
+
+        <div class="flex justify-center mt-8">
+            <a href="{% url 'all_news' %}" class="btn-primary hover:opacity-90">Все события</a>
+        </div>
+    </div>
+</section>
+{% endblock %}

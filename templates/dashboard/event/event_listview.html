@@ -1,0 +1,85 @@
+{% extends 'dashboard/base.html' %}
+
+{% block title %}Календарь событий — {{ month_name }} {{ view_year }}{% endblock %}
+
+{% block content %}
+<div class="bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden mb-6 md:mb-8">
+    <div class="border-b border-slate-200 px-4 pt-4 pb-3 md:px-5 md:pt-5 md:pb-4 flex items-center justify-between gap-3">
+        <h1 class="text-2xl font-bold text-slate-800">Календарь событий</h1>
+        <a href="{% url 'dashboard:event_createview' %}" class="btn-primary px-4 py-2 text-sm">
+            <i class="fas fa-plus mr-1.5"></i> Добавить
+        </a>
+    </div>
+
+    <div class="px-4 md:px-5 py-4 flex items-center justify-between gap-3">
+        <a href="?year={{ prev_year }}&month={{ prev_month }}" class="inline-flex items-center gap-2 bg-slate-100 hover:bg-slate-200 text-slate-700 px-4 py-2 rounded-xl transition text-sm font-medium">
+            <i class="fas fa-chevron-left"></i> Пред.
+        </a>
+        <h2 class="text-lg font-bold text-slate-800">{{ month_name }} {{ view_year }}</h2>
+        <a href="?year={{ next_year }}&month={{ next_month }}" class="inline-flex items-center gap-2 bg-slate-100 hover:bg-slate-200 text-slate-700 px-4 py-2 rounded-xl transition text-sm font-medium">
+            След. <i class="fas fa-chevron-right"></i>
+        </a>
+    </div>
+
+    <div class="px-4 md:px-5 pb-5">
+        <div class="grid grid-cols-7 gap-1 text-center text-xs font-semibold text-gray-400 uppercase mb-1">
+            <div class="py-1">Пн</div><div class="py-1">Вт</div><div class="py-1">Ср</div><div class="py-1">Чт</div><div class="py-1">Пт</div><div class="py-1">Сб</div><div class="py-1">Вс</div>
+        </div>
+        {% for week in weeks %}
+        <div class="grid grid-cols-7 gap-1 mb-1">
+            {% for day, day_events in week %}
+            <div class="min-h-[64px] md:min-h-[84px] rounded-xl border p-1 md:p-1.5 text-left {% if day == 0 %}bg-slate-50 border-transparent{% elif day == today.day and view_month == today.month and view_year == today.year %}border-[#325c92] bg-blue-50/50{% else %}border-slate-100 bg-white{% endif %}">
+                {% if day != 0 %}
+                <div class="text-xs font-bold text-slate-500">{{ day }}</div>
+                {% for event in day_events %}
+                <div class="mt-1 text-[11px] leading-tight bg-[#325c92] text-white rounded-lg px-1.5 py-1 truncate" title="{{ event.title }} — {{ event.start_at|date:'H:i' }}{% if event.location %}, {{ event.location }}{% endif %}">{{ event.start_at|date:"H:i" }} {{ event.title }}</div>
+                {% endfor %}
+                {% endif %}
+            </div>
+            {% endfor %}
+        </div>
+        {% endfor %}
+    </div>
+</div>
+
+<div class="bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden mb-6 md:mb-8">
+    <div class="border-b border-slate-200 px-4 pt-4 pb-3 md:px-5 md:pt-5 md:pb-4">
+        <h2 class="font-bold text-slate-800">Ближайшие события</h2>
+    </div>
+    <div class="block overflow-x-auto custom-scroll">
+        <table class="w-full text-xs md:text-sm min-w-[640px]">
+            <thead class="bg-slate-50 border-b border-slate-200">
+                <tr class="text-left text-slate-600">
+                    <th class="px-3 md:px-5 py-2 md:py-3">Дата</th>
+                    <th class="px-3 md:px-5 py-2 md:py-3">Название</th>
+                    <th class="px-3 md:px-5 py-2 md:py-3">Место</th>
+                    <th class="px-3 md:px-5 py-2 md:py-3 text-right">Действия</th>
+                </tr>
+            </thead>
+            <tbody class="divide-y divide-slate-100">
+                {% for event in upcoming %}
+                <tr class="table-row-hover">
+                    <td class="px-3 md:px-5 py-2 md:py-3 whitespace-nowrap">{{ event.start_at|date:"d.m.Y H:i" }}</td>
+                    <td class="px-3 md:px-5 py-2 md:py-3 font-medium">{{ event.title }}</td>
+                    <td class="px-3 md:px-5 py-2 md:py-3">{{ event.location|default:"—" }}</td>
+                    <td class="px-3 md:px-5 py-2 md:py-3">
+                        <div class="flex justify-end gap-1">
+                            <a href="{% url 'dashboard:event_updateview' event.id %}" class="text-slate-500 hover:text-slate-700 transition p-1" title="Редактировать">
+                                <i class="fas fa-pen"></i>
+                            </a>
+                            <a href="{% url 'dashboard:event_deleteview' event.id %}" class="text-red-500 hover:text-red-700 transition p-1" title="Удалить">
+                                <i class="fas fa-trash-alt"></i>
+                            </a>
+                        </div>
+                    </td>
+                </tr>
+                {% empty %}
+                <tr>
+                    <td colspan="4" class="px-3 md:px-5 py-8 text-center text-gray-500">Предстоящих событий нет</td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+</div>
+{% endblock %}

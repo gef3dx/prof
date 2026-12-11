@@ -1,0 +1,87 @@
+{% load static %}
+<header class="bg-white shadow-sm sticky top-0 z-30">
+    <div class="px-6 py-3 flex justify-between items-center">
+        <div class="flex items-center gap-3">
+            <button id="sidebarCollapse" class="sidebar-collapse-btn" title="Свернуть меню">
+                <i class="fas fa-bars"></i>
+            </button>
+            <div class="h-10 w-10 flex items-center justify-center">
+                <img src="{% static 'img/logo.png' %}" alt="logo" />
+            </div>
+            <div class="text-[#325c92] font-bold text-sm hidden sm:block">
+                ФЕДЕРАЦИЯ ПРОФСОЮЗОВ РСО-АЛАНИЯ
+            </div>
+        </div>
+
+        <div class="flex items-center gap-3">
+            <div class="relative" id="notifWrapper">
+                <button id="notifButton" class="relative w-10 h-10 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-600 flex items-center justify-center transition" title="Уведомления">
+                    <i class="fas fa-bell"></i>
+                    {% if unread_announcements_count %}
+                    <span class="absolute -top-1 -right-1 bg-rose-600 text-white text-[10px] font-bold min-w-[18px] h-[18px] rounded-full flex items-center justify-center px-1">{{ unread_announcements_count }}</span>
+                    {% endif %}
+                </button>
+                <div id="notifDropdown" class="absolute right-0 mt-2 w-80 max-w-[90vw] bg-white rounded-xl shadow-lg z-20 hidden border border-gray-100 overflow-hidden">
+                    <div class="px-4 py-3 border-b border-slate-100 flex items-center justify-between">
+                        <span class="font-bold text-sm text-slate-800">Уведомления</span>
+                        <a href="{% url 'dashboard:announcement_listview' %}" class="text-xs text-[#325c92] hover:underline">Все объявления</a>
+                    </div>
+                    <div class="max-h-80 overflow-y-auto">
+                        {% for announcement in unread_announcements %}
+                        <a href="{% url 'dashboard:announcement_detailview' announcement.id %}" class="block px-4 py-3 hover:bg-slate-50 transition border-b border-slate-50">
+                            <p class="text-sm font-semibold text-slate-800">{{ announcement.title }}</p>
+                            <p class="text-xs text-gray-500 mt-0.5 truncate">{{ announcement.text|truncatechars:80 }}</p>
+                            <p class="text-[11px] text-gray-400 mt-0.5">{{ announcement.created_at|date:"d.m.Y H:i" }}</p>
+                        </a>
+                        {% empty %}
+                        <p class="px-4 py-6 text-center text-sm text-gray-400">Новых уведомлений нет</p>
+                        {% endfor %}
+                    </div>
+                </div>
+            </div>
+            <div class="relative" id="profileDropdownWrapper">
+            <div class="flex items-center gap-2 cursor-pointer" id="profileButton">
+                <div class="w-8 h-8 rounded-full bg-[#325c92] text-white flex items-center justify-center text-sm font-bold">
+                    {{ request.user.last_name|first|upper }}
+                </div>
+                <span class="hidden sm:inline text-sm text-gray-700">{{ request.user.get_full_name|default:request.user.username }}</span>
+                <svg class="w-4 h-4 text-gray-500 hidden sm:block" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path>
+                </svg>
+            </div>
+
+            <div id="dropdownMenu" class="absolute right-0 mt-2 w-90 bg-white rounded-md shadow-lg py-1 z-20 hidden transition-all duration-200 border border-gray-100">
+                <a href="/" class="block px-4 py-2 text-sm text-gray-700 hover:bg-gray-100">
+                    <i class="fas fa-external-link-alt mr-2"></i>На сайт
+                </a>
+                <hr class="my-1">
+                <a href="{% url 'dashboard:password_change' %}" class="block px-4 py-2 text-sm text-gray-700 hover:bg-gray-100">
+                    <i class="fas fa-key mr-2"></i>Сменить пароль
+                </a>
+                <hr class="my-1">
+                <a href="{% url 'dashboard:logout' %}" class="block px-4 py-2 text-sm text-red-600 hover:bg-gray-100">
+                    <i class="fas fa-sign-out-alt mr-2"></i>Выйти
+                </a>
+            </div>
+        </div>
+    </div>
+</header>
+
+<script>
+(function() {
+    const wrapper = document.getElementById('profileDropdownWrapper');
+    const button = document.getElementById('profileButton');
+    const dropdown = document.getElementById('dropdownMenu');
+    if (button && dropdown) {
+        button.addEventListener('click', function(e) { e.stopPropagation(); dropdown.classList.toggle('hidden'); });
+        document.addEventListener('click', function(e) { if (!wrapper.contains(e.target)) dropdown.classList.add('hidden'); });
+    }
+    const notifWrapper = document.getElementById('notifWrapper');
+    const notifButton = document.getElementById('notifButton');
+    const notifDropdown = document.getElementById('notifDropdown');
+    if (notifButton && notifDropdown) {
+        notifButton.addEventListener('click', function(e) { e.stopPropagation(); notifDropdown.classList.toggle('hidden'); });
+        document.addEventListener('click', function(e) { if (!notifWrapper.contains(e.target)) notifDropdown.classList.add('hidden'); });
+    }
+})();
+</script>

@@ -1,0 +1,21 @@
+[build-system]
+requires = ["setuptools>=64"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "prof"
+version = "0.1.0"
+description = "Сайт Федерации Профсоюзов РСО-Алания"
+requires-python = ">=3.12"
+dependencies = [
+    "django>=5.1,<5.2",
+    "django-ckeditor[uploader]>=6.7.3",
+    "django-tailwind[cookiecutter,honcho,reload]>=4.4.2",
+    "pillow>=12.1.1",
+    "pytils>=0.4.4",
+    "django-browser-reload>=1.18.0",
+    "gunicorn>=27.0.1",
+]
+
+[tool.setuptools.packages.find]
+include = ["core*", "users*", "news*", "bid*", "pages*", "dashboard*", "slider*", "theme*"]

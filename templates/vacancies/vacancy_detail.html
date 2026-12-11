@@ -1,0 +1,108 @@
+{% extends 'base.html' %}
+
+{% block title %}{{ vacancy.position }}{% endblock %}
+
+{% block meta_description %}{{ vacancy.description|default:vacancy.position }}{% endblock %}
+
+{% block og_tags %}
+<meta property="og:title" content="{{ vacancy.position }} — {{ site_settings.site_name }}">
+<meta property="og:description" content="{{ vacancy.description|default:vacancy.position }}">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="{{ site_settings.site_name }}">
+<meta property="og:url" content="{{ request.build_absolute_uri }}">
+{% endblock %}
+
+{% block content %}
+<div class="container mx-auto px-4 py-8 md:py-4 max-w-7xl">
+    <div class="p-4">
+        <nav class="breadcrumb mb-6">
+            <a href="/">Главная</a>
+            <span class="separator"><i class="fas fa-chevron-right text-xs"></i></span>
+            <a href="{% url 'vacancy_list' %}">Вакансии</a>
+            <span class="separator"><i class="fas fa-chevron-right text-xs"></i></span>
+            <span class="current">{{ vacancy.position }}</span>
+        </nav>
+
+        <div class="max-w-4xl">
+            <div class="bg-white rounded-2xl shadow-sm border border-slate-100 overflow-hidden">
+                <div class="bg-[#353898] px-5 md:px-7 py-5 md:py-6">
+                    <div class="flex items-center gap-2 flex-wrap mb-3">
+                        <span class="bg-white/20 text-white px-3 py-1 rounded-lg text-xs font-bold">{{ vacancy.published_date|date:"d F Y" }}</span>
+                        <span class="bg-white/20 text-white px-3 py-1 rounded-lg text-xs font-bold">{{ vacancy.profsoyuz }}</span>
+                    </div>
+                    <h1 class="text-2xl md:text-3xl font-bold text-white">{{ vacancy.position }}</h1>
+                </div>
+
+                <div class="p-5 md:p-7">
+                    {% if vacancy.description %}
+                    <p class="text-gray-700 text-base md:text-lg mb-6">{{ vacancy.description }}</p>
+                    {% endif %}
+
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 mb-6">
+                        {% if vacancy.salary %}
+                        <div class="flex items-start gap-3 bg-gray-50 rounded-xl p-4">
+                            <i class="fas fa-ruble-sign text-[#353898] mt-1"></i>
+                            <div>
+                                <p class="text-xs font-semibold uppercase text-gray-400">Зарплата</p>
+                                <p class="text-gray-800 font-medium">{{ vacancy.salary }}</p>
+                            </div>
+                        </div>
+                        {% endif %}
+                        {% if vacancy.schedule %}
+                        <div class="flex items-start gap-3 bg-gray-50 rounded-xl p-4">
+                            <i class="far fa-clock text-[#353898] mt-1"></i>
+                            <div>
+                                <p class="text-xs font-semibold uppercase text-gray-400">График работы</p>
+                                <p class="text-gray-800 font-medium">{{ vacancy.schedule }}</p>
+                            </div>
+                        </div>
+                        {% endif %}
+                        {% if vacancy.experience %}
+                        <div class="flex items-start gap-3 bg-gray-50 rounded-xl p-4">
+                            <i class="fas fa-briefcase text-[#353898] mt-1"></i>
+                            <div>
+                                <p class="text-xs font-semibold uppercase text-gray-400">Опыт работы</p>
+                                <p class="text-gray-800 font-medium">{{ vacancy.experience }}</p>
+                            </div>
+                        </div>
+                        {% endif %}
+                        {% if vacancy.education %}
+                        <div class="flex items-start gap-3 bg-gray-50 rounded-xl p-4">
+                            <i class="fas fa-graduation-cap text-[#353898] mt-1"></i>
+                            <div>
+                                <p class="text-xs font-semibold uppercase text-gray-400">Образование</p>
+                                <p class="text-gray-800 font-medium">{{ vacancy.education }}</p>
+                            </div>
+                        </div>
+                        {% endif %}
+                        {% if vacancy.address %}
+                        <div class="flex items-start gap-3 bg-gray-50 rounded-xl p-4">
+                            <i class="fas fa-map-marker-alt text-[#353898] mt-1"></i>
+                            <div>
+                                <p class="text-xs font-semibold uppercase text-gray-400">Место работы</p>
+                                <p class="text-gray-800 font-medium">{{ vacancy.address }}</p>
+                            </div>
+                        </div>
+                        {% endif %}
+                    </div>
+
+                    {% if vacancy.duties %}
+                    <h2 class="text-lg md:text-xl font-bold text-[#353898] mb-3">Обязанности</h2>
+                    <div class="news-content mb-6">{{ vacancy.duties|linebreaks }}</div>
+                    {% endif %}
+
+                    {% if vacancy.requirements %}
+                    <h2 class="text-lg md:text-xl font-bold text-[#353898] mb-3">Требования</h2>
+                    <div class="news-content mb-6">{{ vacancy.requirements|linebreaks }}</div>
+                    {% endif %}
+
+                    {% if vacancy.conditions %}
+                    <h2 class="text-lg md:text-xl font-bold text-[#353898] mb-3">Условия работы</h2>
+                    <div class="news-content mb-6">{{ vacancy.conditions|linebreaks }}</div>
+                    {% endif %}
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
