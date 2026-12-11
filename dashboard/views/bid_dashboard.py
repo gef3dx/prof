@@ -21,7 +21,7 @@ class AppealDetailView(LoginRequiredMixin, OwnerQuerysetMixin, DetailView):
     pk_url_kwarg = "pk"
 
 
-class AppealCreateView(LoginRequiredMixin, CreateView):
+class AppealCreateView(AdminRequiredMixin, CreateView):
     model = Appeal
     template_name = "dashboard/appeal/appeal_createview.html"
     form_class = AppealDashboardForm
@@ -61,7 +61,7 @@ class JoinDetailView(LoginRequiredMixin, OwnerQuerysetMixin, DetailView):
     pk_url_kwarg = "pk"
 
 
-class JoinCreateView(LoginRequiredMixin, CreateView):
+class JoinCreateView(AdminRequiredMixin, CreateView):
     model = JoinRequest
     template_name = "dashboard/join/join_createview.html"
     form_class = JoinDashboardForm
